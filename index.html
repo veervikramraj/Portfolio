@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veer Vikram Raj — IAM & SaaS Engineer</title>
+  <meta name="description" content="Engineering-minded IAM & SaaS Engineer with 6+ years architecting identity infrastructure, zero-trust access enforcement, and automation-first workflows." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — edit colors here to retheme the site
+       ============================================================ */
+    :root {
+      --accent: #7c3aed;          /* Purple accent — change this to change the highlight color */
+      --accent-2: #06b6d4;        /* Teal secondary accent */
+      --accent-glow: rgba(124, 58, 237, 0.35);
+      --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ---- DARK THEME (default) ---- */
+    [data-theme="dark"] {
+      --bg:        #09090b;
+      --bg-2:      #111113;
+      --bg-card:   rgba(255,255,255,0.04);
+      --border:    rgba(255,255,255,0.08);
+      --text:      #f4f4f5;
+      --text-muted:#a1a1aa;
+      --text-dim:  #52525b;
+      --nav-bg:    rgba(9,9,11,0.85);
+    }
+
+    /* ---- LIGHT THEME ---- */
+    [data-theme="light"] {
+      --bg:        #fafafa;
+      --bg-2:      #f4f4f5;
+      --bg-card:   rgba(0,0,0,0.03);
+      --border:    rgba(0,0,0,0.08);
+      --text:      #09090b;
+      --text-muted:#52525b;
+      --text-dim:  #a1a1aa;
+      --nav-bg:    rgba(250,250,250,0.85);
+      --accent-glow: rgba(124, 58, 237, 0.15);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; }
+
+    /* ============================================================
+       SCROLLBAR (dark only)
+       ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ============================================================
+       ANIMATED GRADIENT BACKGROUND MESH
+       ============================================================ */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-mesh::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      animation: float1 20s ease-in-out infinite;
+    }
+    .bg-mesh::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+      bottom: 100px; right: -100px;
+      animation: float2 25s ease-in-out infinite;
+    }
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, 40px) scale(1.1); }
+      66% { transform: translate(-30px, 80px) scale(0.95); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-50px, -30px) scale(1.05); }
+      66% { transform: translate(40px, -60px) scale(1.1); }
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    /* Logo / name in nav */
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Nav links — hidden on mobile, shown on desktop */
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Dark/light toggle button */
+    .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all var(--transition);
+      color: var(--text);
+      line-height: 1;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+       ============================================================ */
+    main { position: relative; z-index: 1; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    /* Section label (small eyebrow text above headings) */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ============================================================
+       SCROLL PROGRESS BAR — top of page
+       ============================================================ */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================================
+       BACK TO TOP BUTTON
+       ============================================================ */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+      pointer-events: none;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .back-to-top:hover {
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    /* Divider line */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATION
+       Elements with .reveal start invisible and fade in on scroll
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Stagger children inside a reveal-group */
+    .reveal-group .reveal:nth-child(1) { transition-delay: 0s; }
+    .reveal-group .reveal:nth-child(2) { transition-delay: 0.1s; }
+    .reveal-group .reveal:nth-child(3) { transition-delay: 0.2s; }
+    .reveal-group .reveal:nth-child(4) { transition-delay: 0.3s; }
+    .reveal-group .reveal:nth-child(5) { transition-delay: 0.4s; }
+    .reveal-group .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px; /* offset for fixed nav */
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Availability badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 100px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-2);
+      margin-bottom: 1.5rem;
+      font-family: var(--mono);
+    }
+    /* Pulsing dot in badge */
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      /* Gradient on first word */
+    }
+    /* "Veer" gets the gradient, "Vikram Raj" stays white */
+    .hero-name .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animated role typewriter line */
+    .hero-role {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-family: var(--mono);
+      min-height: 2rem;
+    }
+    .hero-role .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-summary {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    /* CTA buttons row */
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    /* Primary filled button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    /* Secondary ghost button */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Stats row under buttons */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Right side: floating card stack */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      width: 260px;
+      flex-shrink: 0;
+    }
+    /* Each floating card in the hero visual */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      backdrop-filter: blur(10px);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .hero-card:hover {
+      transform: translateX(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .hero-card-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+      font-family: var(--mono);
+    }
+    .hero-card-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-card-icon {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+       ============================================================ */
+    #about {
+      background: var(--bg-2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-size: 1.02rem;
+      margin-bottom: 1.25rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    /* Right side highlights box */
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    /* highlight-item is now an <a> tag — make it look like a card */
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+    .highlight-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateX(4px);
+    }
+    /* Arrow indicator on hover */
+    .highlight-item::after {
+      content: '→';
+      color: var(--accent);
+      font-size: 1rem;
+      margin-left: auto;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity var(--transition), transform var(--transition);
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .highlight-item:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .highlight-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .highlight-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .highlight-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SKILLS SECTION
+       ============================================================ */
+    #skills {}
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .skill-category:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .skill-category-icon {
+      font-size: 1.4rem;
+    }
+    .skill-category-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Tag pills inside each category */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skill-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      transition: all var(--transition);
+    }
+    .skill-tag:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* ============================================================
+       EXPERIENCE SECTION
+       ============================================================ */
+    #experience {
+      background: var(--bg-2);
+    }
+
+    /* Vertical timeline layout */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    /* Vertical line connecting items */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+      border-radius: 1px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    /* Dot on the timeline */
+    .timeline-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2.5px solid var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: box-shadow var(--transition);
+      margin-left: 5px;
+    }
+    .timeline-item:hover .timeline-dot {
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .timeline-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .timeline-content:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: var(--accent-2);
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .timeline-company {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .timeline-bullet {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .timeline-bullet::before {
+      content: '▸';
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* Promoted badge inside role title */
+    .promo-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 100px;
+      padding: 0.15rem 0.55rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
+    }
+
+    /* Company logo badge */
+    .timeline-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* ============================================================
+       PROJECTS SECTION
+       ============================================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px var(--accent-glow);
+      transform: translateY(-3px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      letter-spacing: 0.05em;
+    }
+
+    .project-impact {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.2rem 0.6rem;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .project-tags span {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+    }
+
+    /* ============================================================
+       CREDENTIALS (CERTS + EDUCATION)
+       ============================================================ */
+    .creds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      transition: all var(--transition);
+    }
+    .cert-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .cert-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .cert-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .cert-issuer {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .edu-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: all var(--transition);
+    }
+    .edu-item:hover {
+      border-color: var(--accent-2);
+      box-shadow: 0 4px 16px rgba(6,182,212,0.1);
+    }
+
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-school {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-period {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent-2);
+      letter-spacing: 0.05em;
+    }
+
+        /* ============================================================
+       CONTACT SECTION
+       ============================================================ */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .contact-link svg {
+      width: 18px; height: 18px;
+    }
+
+    .contact-note {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-family: var(--mono);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      font-family: var(--mono);
+    }
+
+    /* ============================================================
+       PROFILE PHOTO — hero image
+       ============================================================ */
+    .hero-photo-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      flex-shrink: 0;
+      margin-bottom: 2rem;
+    }
+    /* Spinning gradient ring around photo */
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent-2), var(--accent));
+      animation: spin-ring 6s linear infinite;
+      z-index: 0;
+    }
+    @keyframes spin-ring {
+      to { transform: rotate(360deg); }
+    }
+    /* White gap between ring and photo */
+    .hero-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
+    }
+    .hero-photo {
+      position: relative;
+      z-index: 2;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top; /* crop from top so face is centred */
+      display: block;
+    }
+    /* Fallback avatar when photo is missing */
+    .hero-photo-fallback {
+      position: relative;
+      z-index: 2;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    /* ============================================================
+       MOBILE RESPONSIVE — edit breakpoints here
+       ============================================================ */
+    @media (max-width: 900px) {
+      /* Stack hero vertically on tablet */
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      /* Show photo on mobile (was hidden before) */
+      .hero-visual {
+        display: none;
+      }
+      /* Stack about grid vertically */
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      /* Smaller photo on tablet */
+      .hero-photo-wrap { width: 150px; height: 150px; }
+      .hero-photo, .hero-photo-fallback { width: 150px; height: 150px; }
+    }
+
+    @media (max-width: 640px) {
+      /* Smaller section padding on mobile */
+      section { padding: 4rem 0; }
+      .container { padding: 0 1.25rem; }
+
+      /* Hero stacks: photo on top, then text */
+      #hero { padding-top: 80px; }
+      .hero-inner { gap: 2rem; }
+      .hero-photo-wrap { width: 120px; height: 120px; margin-bottom: 1.5rem; }
+      .hero-photo, .hero-photo-fallback { width: 120px; height: 120px; font-size: 2.5rem; }
+
+      /* Smaller hero text */
+      .hero-name { font-size: 2.5rem; }
+      .hero-summary { font-size: 0.95rem; }
+
+      /* Hamburger nav — show on mobile */
+      .nav-links { display: none; }
+
+      /* Stack stats tighter */
+      .hero-stats { gap: 1.5rem; }
+      .stat-value { font-size: 1.5rem; }
+
+      /* Stack hero action buttons on mobile */
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+      /* Skills grid single column on mobile */
+      .skills-grid { grid-template-columns: 1fr; }
+
+      /* Timeline: tighten up */
+      .timeline::before { left: 10px; }
+      .timeline-dot { margin-left: 2px; }
+      .timeline-item { grid-template-columns: 28px 1fr; gap: 1rem; }
+      .timeline-content { padding: 1.1rem; }
+      .timeline-header { flex-direction: column; gap: 0.4rem; }
+      .timeline-period { align-self: flex-start; }
+      .creds-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+
+      /* Contact links stack vertically */
+      .contact-links { flex-direction: column; align-items: center; }
+      .contact-link { width: 100%; max-width: 280px; justify-content: center; }
+
+      /* About highlights full width */
+      .about-highlights { gap: 0.75rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Scroll progress bar at top of page -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- ============================================================
+       ANIMATED MESH BACKGROUND — decorative blobs
+       ============================================================ -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav>
+    <span class="nav-logo">VVR</span>
+
+    <!-- Desktop nav links — update hrefs if you rename sections -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Theme toggle — JS handles the icon swap -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- LEFT: Text content -->
+          <div>
+            <!-- Profile photo — save your photo as photo.jpg in the same folder -->
+            <div class="hero-photo-wrap">
+              <img
+                src="photo.jpg"
+                alt="Veer Vikram Raj"
+                class="hero-photo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Fallback initials avatar if photo.jpg not found -->
+              <div class="hero-photo-fallback" style="display:none;">VV</div>
+            </div>
+
+            <!-- Availability badge — update text to "Open to Opportunities" if job hunting -->
+            <div class="hero-badge">Available for collaborations</div>
+
+            <!-- NAME — "Veer" gets gradient, rest stays plain -->
+            <h1 class="hero-name">
+              <span class="gradient-text">Veer</span><br>Vikram Raj
+            </h1>
+
+            <!-- Animated typewriter role — add/remove roles in the JS array below -->
+            <div class="hero-role">
+              <span id="typewriter"></span><span class="cursor"></span>
+            </div>
+
+            <!-- Short positioning statement -->
+            <p class="hero-summary">
+              IAM & SaaS Engineer with <strong>6+ years</strong> architecting identity infrastructure,
+              zero-trust access enforcement, and no-code automation workflows at scale across
+              CrowdStrike, Better.com, and Zapier. I make systems self-serve so teams move faster —
+              without writing a line of code.
+            </p>
+
+            <!-- CTA buttons -->
+            <div class="hero-actions">
+              <a href="https://www.linkedin.com/in/veer-vikram-raj-31a2b5199/" target="_blank" rel="noopener" class="btn-primary">
+                <!-- linkedin icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                Connect on LinkedIn
+              </a>
+            </div>
+
+            <!-- Stats — update the numbers as needed -->
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-value">6+</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">4</span>
+                <span class="stat-label">Enterprise Companies</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Remote</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Floating info cards (hidden on mobile) -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card">
+              <div class="hero-card-icon">🔐</div>
+              <div class="hero-card-label">Specialty</div>
+              <div class="hero-card-value">IAM · SaaS · No-Code Automation</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">⚡</div>
+              <div class="hero-card-label">Current Role</div>
+              <div class="hero-card-value">IT Systems Engineer @ Zapier</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">🤖</div>
+              <div class="hero-card-label">Focus Area</div>
+              <div class="hero-card-value">AI Platform Access Governance</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">🌍</div>
+              <div class="hero-card-label">Location</div>
+              <div class="hero-card-value">India · Remote · Open to Relocation</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section id="about">
+      <div class="container">
+        <span class="section-label reveal">About me</span>
+        <h2 class="section-title reveal">Engineering identity.<br>Scaling trust.</h2>
+        <div class="divider reveal"></div>
+
+        <div class="about-grid">
+          <!-- Left: bio paragraphs -->
+          <div class="about-text reveal">
+            <p>
+              I'm an <strong>IAM & SaaS Engineer</strong> with a bias toward automation, scalability,
+              and eliminating toil at the root — no code required. Over 6+ years across
+              <strong>IBM, Better.com, CrowdStrike, and Zapier</strong>, I've built the identity
+              backbone that lets organizations scale securely without adding headcount.
+            </p>
+            <p>
+              My sweet spot is where <strong>identity meets automation</strong>: designing Okta OIE
+              architectures, wiring SAML/SCIM pipelines, enforcing zero-trust principles at the
+              access layer, and then automating everything else with Zapier, Okta Workflows, and
+              REST APIs so engineers can self-serve and ops teams aren't blocked by ticket queues.
+            </p>
+            <p>
+              More recently I've taken on <strong>AI platform governance</strong> — standing up
+              access controls and approval workflows for enterprise AI tools like Anthropic Claude
+              and OpenAI, ensuring compliant adoption without slowing teams down.
+            </p>
+          </div>
+
+          <!-- Right: key highlights grid — each links to a relevant section -->
+          <div class="about-highlights reveal-group">
+            <a href="#skills" class="highlight-item reveal">
+              <div class="highlight-icon">🛡️</div>
+              <div>
+                <div class="highlight-title">Zero Trust Architecture</div>
+                <div class="highlight-desc">Designed and enforced least-privilege access across globally distributed workforces</div>
+              </div>
+            </a>
+            <a href="#experience" class="highlight-item reveal">
+              <div class="highlight-icon">⚙️</div>
+              <div>
+                <div class="highlight-title">Automation-first mindset</div>
+                <div class="highlight-desc">Replaced manual approval chains and ticket queues with self-service, policy-driven workflows</div>
+              </div>
+            </a>
+            <a href="#skills" class="highlight-item reveal">
+              <div class="highlight-icon">🤖</div>
+              <div>
+                <div class="highlight-title">Enterprise AI Governance</div>
+                <div class="highlight-desc">Built SAML/SCIM access controls for Anthropic Claude and OpenAI at enterprise scale</div>
+              </div>
+            </a>
+            <a href="#experience" class="highlight-item reveal">
+              <div class="highlight-icon">📋</div>
+              <div>
+                <div class="highlight-title">SOC 2 & Compliance</div>
+                <div class="highlight-desc">Completed 10+ security reviews in 2 months; led SOC 2 gap assessment and remediation</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS SECTION
+         Add or remove skill-tag elements to update your tech stack
+         ============================================================ -->
+    <section id="skills">
+      <div class="container">
+        <span class="section-label reveal">Expertise</span>
+        <h2 class="section-title reveal">Technical toolkit</h2>
+        <div class="divider reveal"></div>
+        <p class="section-subtitle reveal">
+          Spanning identity infrastructure, automation platforms, MDM, SaaS operations, and AI governance.
+        </p>
+
+        <div class="skills-grid reveal-group">
+
+          <!-- Category 1: IAM -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">🔐</span>
+              <span class="skill-category-name">Identity & Access Management</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Okta OIE</span>
+              <span class="skill-tag">SAML 2.0</span>
+              <span class="skill-tag">OAuth / OIDC</span>
+              <span class="skill-tag">SCIM</span>
+              <span class="skill-tag">OIG Request Workflows</span>
+              <span class="skill-tag">Adaptive MFA</span>
+              <span class="skill-tag">Zero Trust</span>
+              <span class="skill-tag">RBAC</span>
+              <span class="skill-tag">SSO</span>
+              <span class="skill-tag">LCM</span>
+              <span class="skill-tag">PAM</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Automation -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">⚡</span>
+              <span class="skill-category-name">Workflow Automation</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Zapier (native + AI Agents)</span>
+              <span class="skill-tag">Okta Workflows</span>
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">Power Automate</span>
+              <span class="skill-tag">Slack Workflow Builder</span>
+              <span class="skill-tag">Workato</span>
+            </div>
+          </div>
+
+          <!-- Category 3: AI Governance -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">🤖</span>
+              <span class="skill-category-name">AI Platform Governance</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Anthropic Claude</span>
+              <span class="skill-tag">OpenAI ChatGPT</span>
+              <span class="skill-tag">Access Governance</span>
+              <span class="skill-tag">AI Data Controls</span>
+              <span class="skill-tag">Approval Workflows</span>
+              <span class="skill-tag">Vibe Coding</span>
+            </div>
+          </div>
+
+          <!-- Category 4: MDM -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">💻</span>
+              <span class="skill-category-name">MDM & Endpoint</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">JAMF</span>
+              <span class="skill-tag">SCCM</span>
+              <span class="skill-tag">macOS</span>
+              <span class="skill-tag">Windows</span>
+<span class="skill-tag">Zero-touch Provisioning</span>
+              <span class="skill-tag">Device Lifecycle</span>
+            </div>
+          </div>
+
+          <!-- Category 5: SaaS Platforms -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">☁️</span>
+              <span class="skill-category-name">Enterprise SaaS</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Slack Enterprise Grid</span>
+              <span class="skill-tag">Google Workspace</span>
+              <span class="skill-tag">Atlassian Jira / JSM</span>
+              <span class="skill-tag">Confluence</span>
+              <span class="skill-tag">Asana</span>
+              <span class="skill-tag">DocuSign</span>
+              <span class="skill-tag">Box</span>
+              <span class="skill-tag">Zoom</span>
+              <span class="skill-tag">1Password</span>
+              <span class="skill-tag">Miro</span>
+            </div>
+          </div>
+
+          <!-- Category 6: Security & Compliance -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <span class="skill-category-icon">📋</span>
+              <span class="skill-category-name">Security & Compliance</span>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">SOC 2</span>
+              <span class="skill-tag">ITIL 4</span>
+              <span class="skill-tag">Change Management</span>
+              <span class="skill-tag">SLA Governance</span>
+              <span class="skill-tag">RCA</span>
+              <span class="skill-tag">Incident Management</span>
+              <span class="skill-tag">Security Reviews</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE SECTION
+         Update company names, roles, dates, and bullets here
+         ============================================================ -->
+    <section id="experience">
+      <div class="container">
+        <span class="section-label reveal">Career</span>
+        <h2 class="section-title reveal">Work experience</h2>
+        <div class="divider reveal"></div>
+
+        <div class="timeline">
+
+          <!-- ---- JOB 1: Zapier ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">IT Systems Engineer</div>
+                <div class="timeline-period">Jul 2025 — Present</div>
+              </div>
+              <div class="timeline-company">⚡ Zapier</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Architected SAML and SCIM provisioning integrations for 6 enterprise applications — including Uploadcare, Firecrawl, and FullStory — migrating from ad-hoc access grants to structured, auditable Okta OIG Request Workflows and enforcing least-privilege at scale.
+                </div>
+                <div class="timeline-bullet">
+                  Implemented PAM OIG Request Workflows to automate privileged access governance, replacing manual approval chains with proven, fully auditable access controls.
+                </div>
+                <div class="timeline-bullet">
+                  Governed enterprise AI platform access — Anthropic Claude and OpenAI ChatGPT — establishing Okta SAML/SCIM integrations, zero-trust access policies, and data governance controls for compliant AI adoption.
+                </div>
+                <div class="timeline-bullet">
+                  Restructured Okta environment to optimize RBAC for scalability, enforce least-privilege principles, and align identity architecture for a fully remote, globally distributed workforce.
+                </div>
+                <div class="timeline-bullet">
+                  Built and validated automated provisioning pipelines across the application estate, reducing manual ops overhead and ensuring consistent identity lifecycle from onboarding through offboarding.
+                </div>
+                <div class="timeline-bullet">
+                  Completed 10 security reviews in ~2 months for SOC 2 readiness, assessing control gaps, ownership accountability, and remediation priorities across the SaaS ecosystem.
+                </div>
+                <div class="timeline-bullet">
+                  Engineered a Zapier AI Agent with HR Ops to autonomously eliminate double-booked scheduling conflicts — replacing a recurring manual coordination loop with AI-driven automation.
+                </div>
+                <div class="timeline-bullet">
+                  Automated Slack OOO and PTO syncing to Google Calendar via Zapier, reducing manual coordination overhead and improving cross-team visibility.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- JOB 2: CrowdStrike (Promoted role) ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">Collaboration & Tools Engineer <span class="promo-badge">↑ Promoted</span></div>
+                <div class="timeline-period">Feb 2025 — Jul 2025</div>
+              </div>
+              <div class="timeline-company">🦅 CrowdStrike</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Elevated to cross-functional engineering role owning platform strategy, integration architecture, and identity governance across Okta, Slack Enterprise Grid, and Google Workspace for a global enterprise workforce.
+                </div>
+                <div class="timeline-bullet">
+                  Designed REST API-driven SaaS integrations enabling compliant, high-velocity cross-functional workflows and reducing manual provisioning touchpoints across the core tooling stack.
+                </div>
+                <div class="timeline-bullet">
+                  Led IT systems modernization transforming traditional IT operations into engineering-driven workflows, improving platform reliability and security posture.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- JOB 3: CrowdStrike (Original role) ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">IT System Administrator</div>
+                <div class="timeline-period">Dec 2022 — Feb 2025</div>
+              </div>
+              <div class="timeline-company">🦅 CrowdStrike</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Administered full lifecycle of 10+ enterprise SaaS platforms — Slack Enterprise Grid, Google Workspace, Okta, Miro, Asana, DocuSign, Simpplr, Box — achieving 80% improvement in user satisfaction scores.
+                </div>
+                <div class="timeline-bullet">
+                  Engineered an offboarding automation for Miro license de-provisioning for users inactive 90+ days, enforcing zero-trust access posture and eliminating unnecessary SaaS spend.
+                </div>
+                <div class="timeline-bullet">
+                  Architected Slack Enterprise Plus governance suite: legacy webhook blocker (100% ticket elimination), universal channel archiving tool (95% IT ticket reduction), and Slack Connect automation processing 20% of external partner onboarding autonomously.
+                </div>
+                <div class="timeline-bullet">
+                  Maintained 100% SLA resolution rate across US, EMEA, and APJ escalations while reducing mean response time by 20%; achieved 100% compliance adherence with zero security breaches across all managed platforms.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- JOB 4: Better.com (Promoted role) ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">Senior IT Support & Lifecycle Management Technician <span class="promo-badge">↑ Promoted</span></div>
+                <div class="timeline-period">Jul 2022 — Nov 2022</div>
+              </div>
+              <div class="timeline-company">🏠 Better.com</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Led and mentored a team of 8 IT professionals, streamlining resolution processes by 25% and maintaining 100% SLA compliance across all managed projects.
+                </div>
+                <div class="timeline-bullet">
+                  Administered IAM via Okta (SAML, OAuth/OIDC, SWA), managing full onboarding/offboarding lifecycle, RBAC enforcement, and MFA governance for enterprise workforce.
+                </div>
+                <div class="timeline-bullet">
+                  Architected a Self-Service MFA Reset PoC integrating Slack Webhooks, Microsoft Power Automate, Okta, and Zapier — eliminating manual IT dependency and reducing average user unblock time from hours to minutes.
+                </div>
+                <div class="timeline-bullet">
+                  Managed Windows/macOS device lifecycle via SCCM and JAMF across enterprise fleet; integrated and operationalised Zoom conference infrastructure at India office.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- JOB 5: Better.com (Original role) ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">IT Support & Lifecycle Management Technician</div>
+                <div class="timeline-period">Jul 2021 — Jul 2022</div>
+              </div>
+              <div class="timeline-company">🏠 Better.com</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Achieved 100% resolution rate for Windows/macOS technical issues, maintaining 95% end-user satisfaction across Jira, Email, and Slack support channels.
+                </div>
+                <div class="timeline-bullet">
+                  Built Slack Workflow automations for IT channel self-service, reducing tier-1 escalations and enabling users to resolve common issues independently.
+                </div>
+                <div class="timeline-bullet">
+                  Reduced app-specific incident resolution time by 25% through systematic root cause analysis and structured test script development via TeamViewer.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- JOB 6: IBM ---- -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div class="timeline-role">Technical Analyst</div>
+                <div class="timeline-period">Aug 2019 — Jul 2021</div>
+              </div>
+              <div class="timeline-company">💙 IBM</div>
+              <div class="timeline-bullets">
+                <div class="timeline-bullet">
+                  Provided L1/L2 enterprise technical support globally, managing ServiceNow incident queues, meeting SLA targets consistently, and developing Knowledge Base articles that improved resolution velocity across resolver groups.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION
+         ============================================================ -->
+    <section id="projects">
+      <div class="container">
+        <span class="section-label reveal">Work</span>
+        <h2 class="section-title reveal">Key projects</h2>
+        <div class="divider reveal"></div>
+        <p class="section-subtitle reveal">
+          Production systems built and shipped across Zapier, CrowdStrike, and Better.com.
+        </p>
+
+        <div class="projects-grid reveal-group">
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">Zapier · 2025</span>
+              <span class="project-impact">🔐 IAM</span>
+            </div>
+            <h3 class="project-title">AI Platform IAM Architecture</h3>
+            <p class="project-desc">
+              Architected Okta SAML/SCIM integrations for enterprise AI platforms — establishing zero-trust access controls, structured OIG approval workflows, and data governance policies for compliant AI adoption at scale.
+            </p>
+            <div class="project-tags">
+              <span>Okta OIG</span><span>SAML/SCIM</span><span>Zero Trust</span><span>AI Governance</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">Zapier · 2025</span>
+              <span class="project-impact">✅ SOC 2</span>
+            </div>
+            <h3 class="project-title">Okta OIG Access Governance Migration</h3>
+            <p class="project-desc">
+              Migrated 6 enterprise applications from ad-hoc provisioning to auditable, policy-driven Okta OIG Request Workflows — a foundational piece of SOC 2 readiness.
+            </p>
+            <div class="project-tags">
+              <span>Okta OIG</span><span>Access Governance</span><span>SOC 2</span><span>LCM</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">Zapier · 2025</span>
+              <span class="project-impact">🤖 AI Agent</span>
+            </div>
+            <h3 class="project-title">Zapier AI Agent — Scheduling Automation</h3>
+            <p class="project-desc">
+              Built an AI-powered Zapier Agent with HR Ops to autonomously detect and resolve double-booked scheduling conflicts — replacing a recurring manual loop with zero-touch automation.
+            </p>
+            <div class="project-tags">
+              <span>Zapier AI Agents</span><span>HR Ops</span><span>Workflow Automation</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">CrowdStrike · 2023–2024</span>
+              <span class="project-impact">⚡ 4 Automations</span>
+            </div>
+            <h3 class="project-title">Slack Enterprise Automation Suite</h3>
+            <p class="project-desc">
+              Delivered 4 production-grade Slack automations: webhook blocker (100% ticket elimination), channel archiving tool (95% ticket reduction), Slack Connect partner onboarding (20% autonomous), and Kudos recognition workflow.
+            </p>
+            <div class="project-tags">
+              <span>Slack Enterprise</span><span>Workflow Builder</span><span>Automation</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">Zapier · 2025</span>
+              <span class="project-impact">🔄 SCIM</span>
+            </div>
+            <h3 class="project-title">SCIM Provisioning Architecture</h3>
+            <p class="project-desc">
+              Designed and validated SCIM provisioning pipelines for Uploadcare, Firecrawl, and FullStory — eliminating manual provisioning overhead and accelerating identity lifecycle management.
+            </p>
+            <div class="project-tags">
+              <span>SCIM</span><span>Okta</span><span>Identity LCM</span><span>Automation</span>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-header">
+              <span class="project-tag">Better.com · 2022</span>
+              <span class="project-impact">⏱️ Hours → Minutes</span>
+            </div>
+            <h3 class="project-title">Self-Service MFA Reset PoC</h3>
+            <p class="project-desc">
+              Designed self-service MFA reset integrating Slack Webhooks, Okta, Power Automate, and Zapier — eliminating IT dependency and reducing average resolution time from hours to minutes.
+            </p>
+            <div class="project-tags">
+              <span>Okta</span><span>Power Automate</span><span>Zapier</span><span>Slack</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CERTIFICATIONS & EDUCATION
+         ============================================================ -->
+    <section id="credentials">
+      <div class="container">
+        <span class="section-label reveal">Verified</span>
+        <h2 class="section-title reveal">Certifications</h2>
+        <div class="divider reveal"></div>
+        <p class="section-subtitle reveal">
+          Industry credentials across identity, automation, and enterprise SaaS.
+        </p>
+
+        <div class="cert-grid reveal-group">
+          <div class="cert-item reveal">
+            <div class="cert-icon">🔧</div>
+            <div>
+              <div class="cert-name">Automation Pro I</div>
+              <div class="cert-issuer">Workato · May 2025</div>
+            </div>
+          </div>
+          <div class="cert-item reveal">
+            <div class="cert-icon">🔐</div>
+            <div>
+              <div class="cert-name">Okta Workflows: Foundations – Advanced, Intermediate & Beginner</div>
+              <div class="cert-issuer">Okta · Dec 2023</div>
+            </div>
+          </div>
+          <div class="cert-item reveal">
+            <div class="cert-icon">🤖</div>
+            <div>
+              <div class="cert-name">AI for Work Skill Badge</div>
+              <div class="cert-issuer">Asana · Nov 2024</div>
+            </div>
+          </div>
+          <div class="cert-item reveal">
+            <div class="cert-icon">☁️</div>
+            <div>
+              <div class="cert-name">Google Workspace Administration</div>
+              <div class="cert-issuer">LinkedIn Learning · Jan 2023</div>
+            </div>
+          </div>
+          <div class="cert-item reveal">
+            <div class="cert-icon">🔑</div>
+            <div>
+              <div class="cert-name">Manage Application Single Sign-On (SSO)</div>
+              <div class="cert-issuer">Okta · Sep 2022</div>
+            </div>
+          </div>
+          <div class="cert-item reveal">
+            <div class="cert-icon">🛡️</div>
+            <div>
+              <div class="cert-name">Identity and Access Management with Okta</div>
+              <div class="cert-issuer">Okta · Sep 2022</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- ============================================================
+         CONTACT SECTION
+         Update email and social links here
+         ============================================================ -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <span class="section-label reveal" style="display:block;text-align:center;">Contact</span>
+          <h2 class="section-title reveal" style="text-align:center;">Let's connect</h2>
+          <div class="divider reveal" style="margin:0 auto 1.5rem;"></div>
+          <p class="section-subtitle reveal" style="text-align:center;margin:0 auto 0;">
+            Whether it's IAM architecture, automation consulting, or just a conversation about
+            identity engineering — my inbox is open.
+          </p>
+
+          <div class="contact-links reveal">
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/veer-vikram-raj-31a2b5199/" target="_blank" rel="noopener" class="contact-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              Connect on LinkedIn
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/veervikramraj" target="_blank" rel="noopener" class="contact-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View GitHub
+            </a>
+
+          </div>
+
+          <p class="contact-note reveal">Based in India · Open to relocation</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>Built by Veer Vikram Raj · <span id="year"></span></p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // ---- Set current year in footer ----
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- DARK / LIGHT THEME TOGGLE ----
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // Load saved preference from localStorage (persists across refreshes)
+    const saved = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    toggle.textContent = saved === 'dark' ? '🌙' : '☀️';
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      toggle.textContent = next === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('theme', next);
+    });
+
+    // ---- SCROLL REVEAL ----
+    // Uses IntersectionObserver to add .visible class when elements enter viewport
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // only animate once
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ---- TYPEWRITER EFFECT ----
+    // Edit this array to change the rotating roles
+    const roles = [
+      'IAM & SaaS Engineer',
+      'Zero Trust Architect',
+      'SaaS Operations Specialist',
+      'AI Governance Specialist',
+      'Okta OIE Expert',
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const typeEl = document.getElementById('typewriter');
+    const TYPING_SPEED = 65;
+    const DELETE_SPEED = 35;
+    const PAUSE_AFTER_WORD = 1800;
+    const PAUSE_BEFORE_TYPE = 400;
+
+    function type() {
+      const currentRole = roles[roleIndex];
+      if (!deleting) {
+        // Typing forward
+        typeEl.textContent = currentRole.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === currentRole.length) {
+          // Finished typing — pause then start deleting
+          deleting = true;
+          setTimeout(type, PAUSE_AFTER_WORD);
+          return;
+        }
+        setTimeout(type, TYPING_SPEED);
+      } else {
+        // Deleting
+        typeEl.textContent = currentRole.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          // Finished deleting — move to next role
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(type, PAUSE_BEFORE_TYPE);
+          return;
+        }
+        setTimeout(type, DELETE_SPEED);
+      }
+    }
+    type(); // kick it off
+
+    // ---- SCROLL PROGRESS BAR ----
+    const progressBar = document.getElementById('scrollProgress');
+    const backToTopBtn = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = pct + '%';
+
+      // Show back-to-top after scrolling 400px
+      if (scrollTop > 400) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---- ACTIVE NAV LINK HIGHLIGHTING ----
+    // Highlights the nav link of the section currently in view
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = 'var(--text)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => navObserver.observe(s));
+  </script>
+
+</body>
+</html>
